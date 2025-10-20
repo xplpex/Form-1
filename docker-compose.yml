@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  cadastro-alunos:
+    build: .
+    ports:
+      - "8080:80"
+    container_name: sistema-cadastro-alunos
+    restart: unless-stopped

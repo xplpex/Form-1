@@ -1,44 +1,70 @@
-# Sistema de Cadastro de Alunos
+# Student Registration System (HTML + JavaScript)
 
-Sistema simples de cadastro de alunos com formulário HTML e JavaScript, implementando operações CRUD e relatórios.
+A simple CRUD application to register students, built with plain HTML and JavaScript. Includes reports using array methods and is containerized with Docker (Nginx).
 
-## Funcionalidades
+## Features
+- Form with fields: `Name`, `Age`, `Course (JavaScript/Python/Java)`, `Final Grade`
+- Create, edit, and delete students (stored in-memory)
+- Dynamic table rendering
+- Class `Aluno` with methods: `isAprovado()` and `toString()`
+- Event handling with `addEventListener`, anonymous functions and arrow functions
+- Reports using `filter`, `map`, `reduce`, `sort`:
+  - Approved students (grade >= 7)
+  - Average of final grades
+  - Average of ages
+  - Names sorted alphabetically
+  - Count students by course
 
-- Cadastro de alunos com nome, idade, curso e nota final
-- Edição e exclusão de registros
-- Relatórios:
-  - Alunos aprovados
-  - Média das notas
-  - Média das idades
-  - Lista em ordem alfabética
-  - Contagem de alunos por curso
-
-## Tecnologias
-
-- HTML
-- JavaScript (ES6+)
-- Programação Orientada a Objetos
-- Métodos de array (filter, map, reduce, sort)
-
-## Como executar
-
-### Sem Docker
-
-Abra o arquivo `index.html` em qualquer navegador moderno.
-
-### Com Docker
-
-1. Construa a imagem Docker:
+## Project Structure
 ```
-docker build -t cadastro-alunos .
+├── index.html
+├── js/
+│   └── script.js
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
 ```
 
-2. Execute o container:
-```
-docker run -p 8080:80 cadastro-alunos
+## Running Locally
+- Open `index.html` directly in your browser, or
+- Start a simple server from the project root:
+  ```bash
+  python -m http.server 8000
+  # Visit http://localhost:8000
+  ```
+
+## Docker
+### Using Docker Compose (recommended)
+```bash
+docker-compose up -d
+# Visit http://localhost:8080
 ```
 
-3. Acesse no navegador:
+### Manual Docker build
+```bash
+docker build -t student-crud .
+docker run -d -p 8080:80 --name student-crud-container student-crud
 ```
-http://localhost:8080
+
+### Stop containers
+```bash
+docker-compose down
+# or
+docker stop student-crud-container && docker rm student-crud-container
 ```
+
+## Git & Push
+This project includes a `.gitignore` for common artifacts. To initialize and push:
+```bash
+git init
+git add .
+git commit -m "Initial commit: Student CRUD app"
+git branch -M main
+# Set your remote (replace with your repository URL)
+# git remote add origin https://github.com/<your-username>/<your-repo>.git
+# git push -u origin main
+```
+
+## Notes
+- Data is stored in-memory and resets on refresh.
+- Uncomment the last line in `js/script.js` to load sample data.

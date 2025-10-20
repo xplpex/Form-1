@@ -1,10 +1,11 @@
+# Use uma imagem base do Nginx para servir arquivos estáticos
 FROM nginx:alpine
 
-# Copiar os arquivos do projeto para o diretório de publicação do NGINX
+# Copie os arquivos do projeto para o diretório padrão do Nginx
 COPY . /usr/share/nginx/html/
 
-# Expor a porta 80
+# Exponha a porta 80
 EXPOSE 80
 
-# Iniciar o NGINX
+# O Nginx já está configurado para iniciar automaticamente
 CMD ["nginx", "-g", "daemon off;"]
