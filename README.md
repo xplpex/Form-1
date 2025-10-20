@@ -1,21 +1,21 @@
-# Student Registration System (HTML + JavaScript)
+# Sistema de Cadastro de Alunos (HTML + JavaScript)
 
-A simple CRUD application to register students, built with plain HTML and JavaScript. Includes reports using array methods and is containerized with Docker (Nginx).
+Aplicação CRUD simples para cadastrar alunos, construída com HTML e JavaScript puro. Inclui relatórios usando métodos de array e está containerizada com Docker (Nginx).
 
-## Features
-- Form with fields: `Name`, `Age`, `Course (JavaScript/Python/Java)`, `Final Grade`
-- Create, edit, and delete students (stored in-memory)
-- Dynamic table rendering
-- Class `Aluno` with methods: `isAprovado()` and `toString()`
-- Event handling with `addEventListener`, anonymous functions and arrow functions
-- Reports using `filter`, `map`, `reduce`, `sort`:
-  - Approved students (grade >= 7)
-  - Average of final grades
-  - Average of ages
-  - Names sorted alphabetically
-  - Count students by course
+## Funcionalidades
+- Formulário com campos: `Nome`, `Idade`, `Curso (JavaScript/Python/Java)`, `Nota Final`
+- Criar, editar e excluir alunos (armazenamento em memória)
+- Renderização dinâmica em tabela
+- Classe `Aluno` com métodos: `isAprovado()` e `toString()`
+- Eventos com `addEventListener`, funções anônimas e arrow functions
+- Relatórios usando `filter`, `map`, `reduce`, `sort`:
+  - Alunos aprovados (nota >= 7)
+  - Média das notas finais
+  - Média das idades
+  - Nomes ordenados alfabeticamente
+  - Quantidade de alunos por curso
 
-## Project Structure
+## Estrutura do Projeto
 ```
 ├── index.html
 ├── js/
@@ -25,46 +25,42 @@ A simple CRUD application to register students, built with plain HTML and JavaSc
 └── README.md
 ```
 
-## Running Locally
-- Open `index.html` directly in your browser, or
-- Start a simple server from the project root:
+## Como Executar Localmente
+- Abra `index.html` diretamente no navegador, ou
+- Inicie um servidor simples a partir da raiz do projeto:
   ```bash
   python -m http.server 8000
-  # Visit http://localhost:8000
+  # Acesse http://localhost:8000
   ```
 
 ## Docker
-### Using Docker Compose (recommended)
+### Usando Docker Compose (recomendado)
 ```bash
 docker-compose up -d
-# Visit http://localhost:8080
+# Acesse http://localhost:8080
 ```
 
-### Manual Docker build
+### Build manual com Docker
 ```bash
-docker build -t student-crud .
-docker run -d -p 8080:80 --name student-crud-container student-crud
+docker build -t cadastro-alunos .
+docker run -d -p 8080:80 --name cadastro-alunos-container cadastro-alunos
 ```
 
-### Stop containers
+### Parar containers
 ```bash
 docker-compose down
-# or
-docker stop student-crud-container && docker rm student-crud-container
+# ou
+docker stop cadastro-alunos-container && docker rm cadastro-alunos-container
 ```
 
-## Git & Push
-This project includes a `.gitignore` for common artifacts. To initialize and push:
+## Git e Push
+Este projeto já está versionado em `git`. Para configurar o remoto e enviar para seu repositório:
 ```bash
-git init
-git add .
-git commit -m "Initial commit: Student CRUD app"
 git branch -M main
-# Set your remote (replace with your repository URL)
-# git remote add origin https://github.com/<your-username>/<your-repo>.git
-# git push -u origin main
+git remote add origin https://github.com/xplpex/Form-1.git
+git push -u origin main
 ```
 
-## Notes
-- Data is stored in-memory and resets on refresh.
-- Uncomment the last line in `js/script.js` to load sample data.
+## Observações
+- Os dados são armazenados em memória e são reiniciados ao atualizar a página.
+- Para testar rapidamente, descomente a última linha em `js/script.js` para carregar dados de exemplo.
